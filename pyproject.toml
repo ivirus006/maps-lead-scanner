@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maps-lead-scanner"
+version = "0.1.0"
+description = "Automated scanner for finding local businesses with no website or low-quality web presence on Yandex Maps"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Ivan Smirnov", email = "ivansmirnovw@gmail.com"},
+]
+keywords = ["yandex-maps", "lead-generation", "playwright", "web-scraping", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.50",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25",
+    "mypy>=1.0",
+    "ruff>=0.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/ivirus006/maps-lead-scanner"
+Repository = "https://github.com/ivirus006/maps-lead-scanner"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maps_lead_scanner"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
